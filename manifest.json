@@ -1,0 +1,42 @@
+{
+  "rom": {
+    "name": "RSOS",
+    "version": "1.0.0",
+    "android_version": "12",
+    "base": "LineageOS 19.1",
+    "device": "onclite",
+    "device_name": "Xiaomi Redmi Y3",
+    "build_date": "2026-12-05"
+  },
+  "partitions": {
+    "system": {
+      "format": "dat.br",
+      "compression": "brotli",
+      "source": "system.img"
+    },
+    "vendor": {
+      "format": "dat.br",
+      "compression": "brotli",
+      "source": "vendor.img"
+    },
+    "boot": {
+      "format": "img",
+      "magisk_patched": true
+    },
+    "recovery": {
+      "format": "img",
+      "type": "OrangeFox"
+    },
+    "dtbo": {
+      "format": "img"
+    },
+    "vbmeta": {
+      "format": "img"
+    }
+  },
+  "root": {
+    "manager": "Magisk",
+    "provisioning": "Bootstrap"
+  },
+  "gapps": false
+}

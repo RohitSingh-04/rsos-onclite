@@ -6,10 +6,10 @@
 
 ## Core System Modifications
 
-* **Rebranded System UI & Setup Flow:** Customized core LineageOS system components (`Settings`, `SetupWizard`, `LineageParts`, launcher, and `build.prop`) with RSOS branding while preserving Android 12 SELinux contexts, `resources.arsc` alignment, and gesture navigation bindings.
-* **Custom Boot & Recovery:** Ships with a custom RSOS boot animation, a Magisk-patched `boot.img`, and **OrangeFox Recovery** (`recovery.img`) bundled into a reproducible flashable image archive.
-* **Zero-Touch Post-Reset Provisioning:** Uses a privileged system receiver (`com.rsos.bootstrap` in `/system/priv-app/`) whitelisted via `privapp-permissions` XML to detect Magisk's stub binary on `BOOT_COMPLETED` (after SetupWizard finishes) and silently install the full offline Magisk APK via Android's `PackageInstaller` session API.
-* **Pre-Bundled CLI Environment:** Includes **Termux** pre-integrated as a system application so local shell, Git, and Python workflows are immediately available on first boot.
+- **Rebranded System UI & Setup Flow:** Customized core LineageOS system components (`Settings`, `SetupWizard`, `LineageParts`, launcher, and `build.prop`) with RSOS branding while preserving Android 12 SELinux contexts, `resources.arsc` alignment, and gesture navigation bindings.
+- **Custom Boot & Recovery:** Ships with a custom RSOS boot animation, a Magisk-patched `boot.img`, and **OrangeFox Recovery** (`recovery.img`) bundled into a reproducible flashable image archive.
+- **Zero-Touch Post-Reset Provisioning:** Uses a privileged system receiver (`com.rsos.bootstrap` in `/system/priv-app/`) whitelisted via `privapp-permissions` XML to detect Magisk's stub binary on `BOOT_COMPLETED` (after SetupWizard finishes) and silently install the full offline Magisk APK via Android's `PackageInstaller` session API.
+- **Pre-Bundled CLI Environment:** Includes **Termux** pre-integrated as a system application so local shell, Git, and Python workflows are immediately available on first boot.
 
 ---
 
@@ -27,11 +27,11 @@
 
 ## Partition & Directory Layout
 
-* `/system/priv-app/Bootstrap/Bootstrap.apk` — Privileged post-boot Magisk provisioning service (`com.rsos.bootstrap`)
-* `/system/etc/permissions/privapp-permissions-bootstrap.xml` — Android 12 `INSTALL_PACKAGES` permission whitelist
-* `/system/etc/magisk_install.apk` — Offline full Magisk package installed into user space after setup
-* `/system/app/` — Pre-installed Termux, modified Root File Explorer, Dual-Instance Browser, and RSOS Updater
-* `/system/media/bootanimation.zip` — Custom RSOS boot animation
+- `/system/priv-app/Bootstrap/Bootstrap.apk` — Privileged post-boot Magisk provisioning service (`com.rsos.bootstrap`)
+- `/system/etc/permissions/privapp-permissions-bootstrap.xml` — Android 12 `INSTALL_PACKAGES` permission whitelist
+- `/system/etc/magisk_install.apk` — Offline full Magisk package installed into user space after setup
+- `/system/app/` — Pre-installed Termux, modified Root File Explorer, Dual-Instance Browser, and RSOS Updater
+- `/system/media/bootanimation.zip` — Custom RSOS boot animation
 
 ---
 
@@ -42,7 +42,43 @@
 3. Flash the RSOS release `.zip` from internal storage or microSD.
 4. Reboot to **System** and complete the initial RSOS setup screens.
 5. Wait ~5–10 seconds after reaching the home screen—`Magisk-Installer` will automatically install the full Magisk app over the stub in the background.
-6. Open **RSOS Updater** to install **SSH Manager** or pull the latest updates for bundled RSOS apps.
+6. Open `Magisk` and a reboot popup appears click "ok"
+7. Open **RSOS Updater** to install **SSH Manager** or pull the latest updates for bundled RSOS apps.
+
+---
+
+## Screenshots & Boot Animation
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/22070a07-46ab-4617-99be-78ef32c99f17" width="220" alt="OrangeFox Logs" /><br />
+      <sub><b>OrangeFox Logs</b></sub>
+    </td>
+    <td align="center">
+      <img src="./assets/bootanimation.gif" width="220" alt="Boot Animation GIF" /><br />
+      <sub><b>Boot Animation (GIF)</b></sub>
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/a8e65c34-65d0-4c73-a620-b69411f4967f" width="220" alt="Welcome Wizard" /><br />
+      <sub><b>Welcome Wizard</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/34dcb3cb-e432-459d-b92f-c6735bd8532b" width="220" alt="Finish Setup Wizard" /><br />
+      <sub><b>Finish Setup Wizard</b></sub>
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/00312fe0-d3bd-49d9-8d0b-968945fc213c" width="220" alt="Home Screen" /><br />
+      <sub><b>Home Screen</b></sub>
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/832443db-b6ad-4b1a-8e0a-ca714e061bdd" width="220" alt="Magisk Reboot Popup" /><br />
+      <sub><b>Magisk Reboot Popup</b></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 

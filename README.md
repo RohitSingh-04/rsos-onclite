@@ -82,6 +82,18 @@
 
 ---
 
+## Credits & Acknowledgments
+
+RSOS builds upon the open-source work of the following projects and maintainers:
+
+- **[LineageOS](https://lineageos.org/)** — Base Android 12 (LineageOS 19.1) operating system, device tree, and recovery installer framework for `onclite`.
+- **[Magisk](https://github.com/topjohnwu/Magisk)** (by topjohnwu) — Systemless root interface, boot image patching (`magiskinit`), and root daemon (`magiskd`).
+- **[OrangeFox Recovery](https://orangefox.download/)** — Custom recovery environment bundled for flashing, partition backups, and recovery terminal access.
+- **[Termux](https://termux.dev/)** — Terminal emulator and Linux environment pre-integrated into `/system/app/` for immediate on-device CLI and Python workflows.
+- **[`img2sdat`](https://github.com/xpirt/img2sdat)** — Sparse Android data image conversion tool used in the OTA packaging pipeline.
+
+---
+
 ## Disclaimer
 
 This firmware and its companion root utilities are built specifically for the **Xiaomi Redmi Y3 (`onclite`)**. Always maintain a full partition backup (`boot`, `system`, `recovery`, `vendor`) in OrangeFox Recovery before flashing.

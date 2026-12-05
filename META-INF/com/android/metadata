@@ -1,0 +1,9 @@
+ota-property-files=metadata:890213584:326,metadata.pb:890213313:212    
+ota-required-cache=0
+ota-type=BLOCK
+post-build=xiaomi/onc/onc:9/PKQ1.181021.001/V11.0.3.0.PFLMIXM:user/release-keys
+post-build-incremental=7fa10b5fe1
+post-sdk-level=32
+post-security-patch-level=2023-06-05
+post-timestamp=1688256879
+pre-device=onclite,onc
